@@ -13,6 +13,7 @@ public class Commands implements SimpleCommand {
     public void execute(Invocation invocation) {
         plugin.loadDefaultConfig();
         plugin.loadConfig();
+        RedisManager.init();
 
         invocation.source().sendPlainMessage("Reloaded config.");
     }

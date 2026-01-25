@@ -4,3 +4,7 @@
 max_player_per_ip: 0
 ip_limit_message:
   - '§c同一 IP 下的玩家数量已达上限！'
+redis:
+  host: localhost
+  port: 6379
+  password: ''

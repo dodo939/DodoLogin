@@ -19,7 +19,7 @@ import java.nio.file.Path;
 import java.util.List;
 import java.util.Objects;
 
-@Plugin(id = "dodologin", name = "DodoLogin", version = "0.1.0",
+@Plugin(id = "dodologin", name = "DodoLogin", version = "0.1.1",
         url = "https://dodo939.com", description = "", authors = {"dodo939"})
 public class DodoLogin {
     public static MyConfig config = new MyConfig();
@@ -38,6 +38,7 @@ public class DodoLogin {
 
         loadDefaultConfig();
         loadConfig();
+        RedisManager.init();
     }
 
     @Subscribe
@@ -45,6 +46,8 @@ public class DodoLogin {
         // Register listener
         logger.info("Register listener...");
         server.getEventManager().register(this, new PlayerLoginListener(server));
+        server.getEventManager().register(this, new PlayerLeftListener(logger));
+        server.getEventManager().register(this, new PlayerChooseInitialServerListener(server, logger));
 
         // Register command
         logger.info("Register command...");
@@ -92,6 +95,9 @@ public class DodoLogin {
                 message = message.append(Component.text(s));
             }
             config.ip_limit_message = message;
+            config.redis.host = pluginConfig.node("redis", "host").getString();
+            config.redis.port = pluginConfig.node("redis", "port").getInt();
+            config.redis.password = pluginConfig.node("redis", "password").getString();
         } catch (IOException e) {
             logger.error("Could not load config file.", e);
         }
